@@ -1,0 +1,31 @@
+name: lcc-dekut
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: LiveChessCloud id
+        required: true
+      date:
+        description: Day posted yyyy-mm-dd
+        required: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Fetch LiveChessCloud PGNs
+        run: |
+          printf '%s %s\n' "${{ inputs.id }}" "${{ inputs.date }}" > ids.txt
+          cat ids.txt
+          python3 tools/fetch-livechesscloud.py ids.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lcc-dekut
+          path: tools/cache/lcc
+          if-no-files-found: warn
