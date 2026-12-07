@@ -36,7 +36,7 @@ OUT = ROOT / "assets" / "podiums.js"
 DUMP = r"""
 const d = await import(process.argv[1]);
 const n = new Date(Date.now() + 3 * 36e5);  // Nairobi's day (UTC+3): the runner's UTC clock still showed an event's last day for its first 3 hours after midnight
-const ev = d.prepare(d.EVENTS, new Date(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()));
+const ev = d.prepare(d.EVENTS, new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) - 3 * 36e5), new Date(Date.now()));
 console.log(JSON.stringify(ev.filter((e) => e.status === "past").map((e) => ({
   poster: e.poster, title: e.title, links: (e.links || []).filter((l) => /chess-results\.com\/tnr\d+/.test(l.url || ""))
   , lichess: (e.links || []).map((l) => l.url || "").filter((u) => /lichess\.org\/(tournament|swiss)\/\w+/.test(u))
