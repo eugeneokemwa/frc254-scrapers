@@ -1,0 +1,41 @@
+name: Lichess online standings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lichess-online-standings
+  cancel-in-progress: false
+
+jobs:
+  standings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline fixture tests
+        run: python3 -m unittest discover -s tests -p 'test_online_standings.py' -v
+
+      - name: Fetch final standings from the fixed public Lichess inventory
+        run: >-
+          python3 tools/fetch-online-standings.py
+          --manifest tools/online-standings-inputs.json
+          --out-dir out/online-standings
+          --workers 2
+
+      - name: Upload standings artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lichess-online-standings-${{ github.run_id }}
+          path: out/online-standings/
+          if-no-files-found: warn
+          retention-days: 14

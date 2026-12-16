@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "timezone": "Africa/Nairobi",
+  "expected_event_count": 6,
+  "expected_source_count": 9,
+  "events": [
+    {
+      "event_id": 65,
+      "title": "FRC254 AR3NA THURSDAYS v1",
+      "start_date": "2026-08-20",
+      "end_date": "2026-08-20",
+      "title_terms": ["frc254", "ar3na", "thursdays"],
+      "sources": [
+        {
+          "label": "Register",
+          "kind": "swiss",
+          "url": "https://lichess.org/swiss/BPx1rzaB"
+        }
+      ]
+    },
+    {
+      "event_id": 156,
+      "title": "Passion Sunday Rapid Chess Tournament",
+      "start_date": "2026-11-01",
+      "end_date": "2026-11-01",
+      "title_terms": ["passion", "sunday", "rapid"],
+      "sources": [
+        {
+          "label": "Open section",
+          "kind": "swiss",
+          "url": "https://lichess.org/swiss/LpndV9Qo"
+        },
+        {
+          "label": "Beginner section",
+          "kind": "swiss",
+          "url": "https://lichess.org/swiss/VNCF1qiu"
+        }
+      ]
+    },
+    {
+      "event_id": 175,
+      "title": "Fair Play Rapid Arena",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "title_terms": ["fair", "play", "rapid"],
+      "sources": [
+        {
+          "label": "Join on Lichess",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/Uoqx0lAs"
+        }
+      ]
+    },
+    {
+      "event_id": 179,
+      "title": "Intervarsity Chess League (ICL)",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-20",
+      "title_terms": ["intervarsity", "chess", "league"],
+      "sources": [
+        {
+          "label": "Phase A (Blitz)",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/AeaJA8b9"
+        },
+        {
+          "label": "Phase B (Rapid)",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/ygWXlAH8"
+        },
+        {
+          "label": "Phase C (Blitz)",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/5IcbQBRn"
+        }
+      ]
+    },
+    {
+      "event_id": 187,
+      "title": "Africa Midday Bullet Arena",
+      "start_date": "2026-11-22",
+      "end_date": "2026-11-22",
+      "title_terms": ["africa", "midday", "bullet"],
+      "sources": [
+        {
+          "label": "Join on Lichess",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/1Zn4WKk6"
+        }
+      ]
+    },
+    {
+      "event_id": 188,
+      "title": "Fair Play Blitz Arena",
+      "start_date": "2026-11-21",
+      "end_date": "2026-11-21",
+      "title_terms": ["fair", "play", "blitz"],
+      "sources": [
+        {
+          "label": "Join on Lichess",
+          "kind": "arena",
+          "url": "https://lichess.org/tournament/NZwi8Sqh"
+        }
+      ]
+    }
+  ]
+}
