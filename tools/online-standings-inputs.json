@@ -1,23 +1,9 @@
 {
   "schema_version": 1,
   "timezone": "Africa/Nairobi",
-  "expected_event_count": 6,
-  "expected_source_count": 9,
+  "expected_event_count": 5,
+  "expected_source_count": 8,
   "events": [
-    {
-      "event_id": 65,
-      "title": "FRC254 AR3NA THURSDAYS v1",
-      "start_date": "2026-08-20",
-      "end_date": "2026-08-20",
-      "title_terms": ["frc254", "ar3na", "thursdays"],
-      "sources": [
-        {
-          "label": "Register",
-          "kind": "swiss",
-          "url": "https://lichess.org/swiss/BPx1rzaB"
-        }
-      ]
-    },
     {
       "event_id": 156,
       "title": "Passion Sunday Rapid Chess Tournament",

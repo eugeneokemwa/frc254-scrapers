@@ -42,9 +42,8 @@ MAX_PLAYERS_PER_SOURCE = 10000
 MAX_RESPONSE_BYTES = 15_000_000
 RETRY_BACKOFF_SECONDS = (2.0, 4.0)
 MAX_RETRY_AFTER_SECONDS = 120.0
-EXPECTED_EVENT_IDS = {65, 156, 175, 179, 187, 188}
+EXPECTED_EVENT_IDS = {156, 175, 179, 187, 188}
 EXPECTED_SOURCES = {
-    (65, "swiss", "BPx1rzaB"),
     (156, "swiss", "LpndV9Qo"),
     (156, "swiss", "VNCF1qiu"),
     (175, "arena", "Uoqx0lAs"),
@@ -55,7 +54,6 @@ EXPECTED_SOURCES = {
     (188, "arena", "NZwi8Sqh"),
 }
 EXPECTED_EVENT_DATA = {
-    65: ("FRC254 AR3NA THURSDAYS v1", "2026-08-20", "2026-08-20", ("frc254", "ar3na", "thursdays")),
     156: ("Passion Sunday Rapid Chess Tournament", "2026-11-01", "2026-11-01", ("passion", "sunday", "rapid")),
     175: ("Fair Play Rapid Arena", "2026-11-05", "2026-11-05", ("fair", "play", "rapid")),
     179: ("Intervarsity Chess League (ICL)", "2026-11-06", "2026-11-20", ("intervarsity", "chess", "league")),
@@ -63,7 +61,6 @@ EXPECTED_EVENT_DATA = {
     188: ("Fair Play Blitz Arena", "2026-11-21", "2026-11-21", ("fair", "play", "blitz")),
 }
 EXPECTED_SOURCE_LABELS = {
-    (65, "swiss", "BPx1rzaB"): "Register",
     (156, "swiss", "LpndV9Qo"): "Open section",
     (156, "swiss", "VNCF1qiu"): "Beginner section",
     (175, "arena", "Uoqx0lAs"): "Join on Lichess",
@@ -170,10 +167,10 @@ def validate_manifest(document: Any) -> list[dict[str, Any]]:
     if document.get("timezone") != "Africa/Nairobi":
         raise RunnerError("manifest timezone must remain Africa/Nairobi")
     events = document.get("events")
-    if not isinstance(events, list) or len(events) != 6:
-        raise RunnerError("manifest must contain exactly six event records")
-    if document.get("expected_event_count") != 6 or document.get("expected_source_count") != 9:
-        raise RunnerError("manifest count declarations must be 6 events and 9 sources")
+    if not isinstance(events, list) or len(events) != 5:
+        raise RunnerError("manifest must contain exactly five event records")
+    if document.get("expected_event_count") != 5 or document.get("expected_source_count") != 8:
+        raise RunnerError("manifest count declarations must be 5 events and 8 sources")
 
     try:
         ZoneInfo(document["timezone"])
@@ -230,7 +227,7 @@ def validate_manifest(document: Any) -> list[dict[str, Any]]:
             if key in source_keys:
                 raise RunnerError(f"duplicate source {url}")
             if key not in EXPECTED_SOURCES:
-                raise RunnerError("source IDs/types do not match the fixed approved nine-source inventory")
+                raise RunnerError("source IDs/types do not match the fixed approved eight-source inventory")
             source_keys.add(key)
             label = source.get("label")
             if not isinstance(label, str) or not label.strip():
@@ -252,9 +249,9 @@ def validate_manifest(document: Any) -> list[dict[str, Any]]:
     if event_ids != EXPECTED_EVENT_IDS:
         raise RunnerError(f"event ID inventory mismatch: {sorted(event_ids)}")
     if source_keys != EXPECTED_SOURCES:
-        raise RunnerError("source IDs/types do not match the fixed approved nine-source inventory")
-    if len(inputs) != 9:
-        raise RunnerError(f"expected exactly nine source URLs, found {len(inputs)}")
+        raise RunnerError("source IDs/types do not match the fixed approved eight-source inventory")
+    if len(inputs) != 8:
+        raise RunnerError(f"expected exactly eight source URLs, found {len(inputs)}")
     return inputs
 
 
@@ -515,8 +512,8 @@ def run(manifest_path: Path, output_dir: Path, *, client: HttpClient | None = No
         "ref": os.environ.get("GITHUB_REF"),
         "complete": complete,
         "status": "SUCCEEDED" if complete else "FAIL",
-        "expected_event_count": 6,
-        "expected_source_count": 9,
+        "expected_event_count": 5,
+        "expected_source_count": 8,
         "successful_source_count": len(successful),
         "failed_source_count": len(failed),
         "request_count": http.request_count,
@@ -537,7 +534,7 @@ def run(manifest_path: Path, output_dir: Path, *, client: HttpClient | None = No
     full_standings = {
         "schema_version": 1,
         "complete": complete,
-        "expected_source_count": 9,
+        "expected_source_count": 8,
         "included_successful_source_count": len(successful),
         "sources": [
             {key: value for key, value in result.items() if key != "top_three"}
@@ -547,7 +544,7 @@ def run(manifest_path: Path, output_dir: Path, *, client: HttpClient | None = No
     podiums = {
         "schema_version": 1,
         "complete": complete,
-        "expected_source_count": 9,
+        "expected_source_count": 8,
         "included_successful_source_count": len(successful),
         "sources": [
             {key: value for key, value in result.items() if key not in ("standings", "row_count")}

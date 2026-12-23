@@ -79,21 +79,21 @@ class StubClient:
 
 
 class RunnerValidationTests(unittest.TestCase):
-    def test_exact_six_event_nine_source_inventory(self):
+    def test_exact_five_event_eight_source_inventory(self):
         inputs = runner.validate_manifest(load_manifest())
-        self.assertEqual(len(inputs), 9)
-        self.assertEqual({item["event_id"] for item in inputs}, {65, 156, 175, 179, 187, 188})
+        self.assertEqual(len(inputs), 8)
+        self.assertEqual({item["event_id"] for item in inputs}, {156, 175, 179, 187, 188})
         self.assertEqual({(item["event_id"], item["kind"], item["source_id"]) for item in inputs},
                          runner.EXPECTED_SOURCES)
 
     def test_rejects_unapproved_url_and_wrong_inventory(self):
         document = load_manifest()
-        document["events"][0]["sources"][0]["url"] = "https://example.com/swiss/BPx1rzaB"
+        document["events"][0]["sources"][0]["url"] = "https://example.com/swiss/LpndV9Qo"
         with self.assertRaisesRegex(runner.RunnerError, "unapproved Lichess source URL"):
             runner.validate_manifest(document)
         document = load_manifest()
         document["events"][0]["sources"][0]["url"] = "https://lichess.org/swiss/OtherId"
-        with self.assertRaisesRegex(runner.RunnerError, "fixed approved nine-source inventory"):
+        with self.assertRaisesRegex(runner.RunnerError, "fixed approved eight-source inventory"):
             runner.validate_manifest(document)
 
     def test_manifest_titles_dates_terms_and_labels_are_pinned(self):
@@ -197,14 +197,14 @@ class RunnerValidationTests(unittest.TestCase):
 
         client = runner.HttpClient(gate=NoopGate(), opener=always_429, sleep=delays.append)
         with self.assertRaisesRegex(runner.RunnerError, "HTTP 429"):
-            client.get_text("https://lichess.org/api/swiss/BPx1rzaB")
+            client.get_text("https://lichess.org/api/swiss/LpndV9Qo")
         self.assertEqual(len(calls), runner.MAX_RETRIES + 1)
         self.assertEqual(client.request_count, runner.MAX_RETRIES + 1)
 
     def test_artifacts_are_full_and_mark_partial_runs_incomplete(self):
         manifest = load_manifest()
         sources = runner.validate_manifest(manifest)
-        for client in (StubClient(), StubClient(fail_source_id="BPx1rzaB")):
+        for client in (StubClient(), StubClient(fail_source_id="LpndV9Qo")):
             client.metadata_by_id = {
                 source["source_id"]: json.dumps(metadata_for(source))
                 for source in sources
@@ -217,13 +217,13 @@ class RunnerValidationTests(unittest.TestCase):
                 if client.fail_source_id:
                     self.assertFalse(result["complete"])
                     self.assertFalse(full["complete"])
-                    self.assertEqual(full["included_successful_source_count"], 8)
+                    self.assertEqual(full["included_successful_source_count"], 7)
                     self.assertEqual(run_manifest["failed_source_count"], 1)
                 else:
                     self.assertTrue(result["complete"])
-                    self.assertEqual(len(full["sources"]), 9)
+                    self.assertEqual(len(full["sources"]), 8)
                     self.assertTrue(all(len(source["standings"]) == 3 for source in full["sources"]))
-                    self.assertEqual(len(top["sources"]), 9)
+                    self.assertEqual(len(top["sources"]), 8)
                     self.assertTrue(top["complete"])
 
     def test_rejects_worker_count_above_two(self):
