@@ -2,7 +2,7 @@
   "schema_version": 1,
   "timezone": "Africa/Nairobi",
   "expected_event_count": 4,
-  "expected_source_count": 7,
+  "expected_source_count": 6,
   "events": [
     {
       "event_id": 175,

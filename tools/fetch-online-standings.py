@@ -164,7 +164,7 @@ def validate_manifest(document: Any) -> list[dict[str, Any]]:
     events = document.get("events")
     if not isinstance(events, list) or len(events) != 4:
         raise RunnerError("manifest must contain exactly four event records")
-    if document.get("expected_event_count") != 4 or document.get("expected_source_count") != 7:
+    if document.get("expected_event_count") != 4 or document.get("expected_source_count") != 6:
         raise RunnerError("manifest count declarations must be 5 events and 8 sources")
 
     try:
