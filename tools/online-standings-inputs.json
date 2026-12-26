@@ -1,34 +1,19 @@
 {
   "schema_version": 1,
   "timezone": "Africa/Nairobi",
-  "expected_event_count": 5,
-  "expected_source_count": 8,
+  "expected_event_count": 4,
+  "expected_source_count": 7,
   "events": [
-    {
-      "event_id": 156,
-      "title": "Passion Sunday Rapid Chess Tournament",
-      "start_date": "2026-11-01",
-      "end_date": "2026-11-01",
-      "title_terms": ["passion", "sunday", "rapid"],
-      "sources": [
-        {
-          "label": "Open section",
-          "kind": "swiss",
-          "url": "https://lichess.org/swiss/LpndV9Qo"
-        },
-        {
-          "label": "Beginner section",
-          "kind": "swiss",
-          "url": "https://lichess.org/swiss/VNCF1qiu"
-        }
-      ]
-    },
     {
       "event_id": 175,
       "title": "Fair Play Rapid Arena",
       "start_date": "2026-11-05",
       "end_date": "2026-11-05",
-      "title_terms": ["fair", "play", "rapid"],
+      "title_terms": [
+        "fair",
+        "play",
+        "rapid"
+      ],
       "sources": [
         {
           "label": "Join on Lichess",
@@ -42,7 +27,11 @@
       "title": "Intervarsity Chess League (ICL)",
       "start_date": "2026-11-06",
       "end_date": "2026-11-20",
-      "title_terms": ["intervarsity", "chess", "league"],
+      "title_terms": [
+        "intervarsity",
+        "chess",
+        "league"
+      ],
       "sources": [
         {
           "label": "Phase A (Blitz)",
@@ -66,7 +55,11 @@
       "title": "Africa Midday Bullet Arena",
       "start_date": "2026-11-22",
       "end_date": "2026-11-22",
-      "title_terms": ["africa", "midday", "bullet"],
+      "title_terms": [
+        "africa",
+        "midday",
+        "bullet"
+      ],
       "sources": [
         {
           "label": "Join on Lichess",
@@ -80,7 +73,11 @@
       "title": "Fair Play Blitz Arena",
       "start_date": "2026-11-21",
       "end_date": "2026-11-21",
-      "title_terms": ["fair", "play", "blitz"],
+      "title_terms": [
+        "fair",
+        "play",
+        "blitz"
+      ],
       "sources": [
         {
           "label": "Join on Lichess",

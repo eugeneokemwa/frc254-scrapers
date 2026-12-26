@@ -79,10 +79,10 @@ class StubClient:
 
 
 class RunnerValidationTests(unittest.TestCase):
-    def test_exact_five_event_eight_source_inventory(self):
+    def test_exact_four_event_six_source_inventory(self):
         inputs = runner.validate_manifest(load_manifest())
-        self.assertEqual(len(inputs), 8)
-        self.assertEqual({item["event_id"] for item in inputs}, {156, 175, 179, 187, 188})
+        self.assertEqual(len(inputs), 6)
+        self.assertEqual({item["event_id"] for item in inputs}, {175, 179, 187, 188})
         self.assertEqual({(item["event_id"], item["kind"], item["source_id"]) for item in inputs},
                          runner.EXPECTED_SOURCES)
 
@@ -92,8 +92,8 @@ class RunnerValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(runner.RunnerError, "unapproved Lichess source URL"):
             runner.validate_manifest(document)
         document = load_manifest()
-        document["events"][0]["sources"][0]["url"] = "https://lichess.org/swiss/OtherId"
-        with self.assertRaisesRegex(runner.RunnerError, "fixed approved eight-source inventory"):
+        document["events"][0]["sources"][0]["url"] = "https://lichess.org/tournament/OtherId"
+        with self.assertRaisesRegex(runner.RunnerError, "fixed approved six-source inventory"):
             runner.validate_manifest(document)
 
     def test_manifest_titles_dates_terms_and_labels_are_pinned(self):
@@ -204,7 +204,7 @@ class RunnerValidationTests(unittest.TestCase):
     def test_artifacts_are_full_and_mark_partial_runs_incomplete(self):
         manifest = load_manifest()
         sources = runner.validate_manifest(manifest)
-        for client in (StubClient(), StubClient(fail_source_id="LpndV9Qo")):
+        for client in (StubClient(), StubClient(fail_source_id="Uoqx0lAs")):
             client.metadata_by_id = {
                 source["source_id"]: json.dumps(metadata_for(source))
                 for source in sources
@@ -217,13 +217,13 @@ class RunnerValidationTests(unittest.TestCase):
                 if client.fail_source_id:
                     self.assertFalse(result["complete"])
                     self.assertFalse(full["complete"])
-                    self.assertEqual(full["included_successful_source_count"], 7)
+                    self.assertEqual(full["included_successful_source_count"], 5)
                     self.assertEqual(run_manifest["failed_source_count"], 1)
                 else:
                     self.assertTrue(result["complete"])
-                    self.assertEqual(len(full["sources"]), 8)
+                    self.assertEqual(len(full["sources"]), 6)
                     self.assertTrue(all(len(source["standings"]) == 3 for source in full["sources"]))
-                    self.assertEqual(len(top["sources"]), 8)
+                    self.assertEqual(len(top["sources"]), 6)
                     self.assertTrue(top["complete"])
 
     def test_rejects_worker_count_above_two(self):
